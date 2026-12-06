@@ -81,6 +81,22 @@ your own node.
   the engine not running) show up as StartOS notifications, and through your own Telegram bot if
   you set one (COINJOIN tab → Telegram alerts).
 
+## ROBLO (Roblosats)
+
+- **🤖 ROBLO**, next to your wallet at the top, opens Roblosats inside Kilowallet, as in the app: robots,
+  offers, orders, chat and disputes. It always goes through Tor (StartOS's), with a circuit per
+  robot; Roblosats' Clearnet mode is not used here.
+- On-chain bonds and deposits: **Pay with Kilowallet** opens this wallet's sheet with the
+  coordinator's address and amount fixed; you choose the fee and give your password. **Use a
+  Kilowallet address** gives your payout, refund or bond-return address from this wallet.
+- This server has no Lightning node: a Lightning bond or escrow is paid from another wallet (the
+  invoice and its QR code are shown), and for a Lightning payout you paste an invoice from another
+  wallet.
+- Your robots and Garage Key are kept on this server, encrypted, opened only by your wallet's
+  password (they are in StartOS backups). Keep your Garage Key too: forgetting the wallet deletes them.
+- A Lightning bond or escrow stays locked in the wallet that paid it until the trade ends: keep that
+  wallet online. One ROBLO tab at a time (opening it in another closes the first).
+
 ## Updates
 
 New versions arrive through the Kilombino store (registry.kilombino.com) and StartOS offers them in
