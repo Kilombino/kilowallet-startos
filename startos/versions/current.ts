@@ -1,7 +1,7 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.13.1:0',
+  version: '0.13.1:1',
   releaseNotes: {
     en_US:
       'ROBLO: the order search is always on screen, a Search tab in the bottom bar on wide screens and a search button next to the notifications on phones, on every page; the top bar stays above a page taller than the screen, so its buttons are never covered. Kilowallet 1.7.2 inside, Roblosats client v0.9.17-kw10 (server 0.13.1).',
