@@ -1,12 +1,12 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.13.2:0',
+  version: '0.13.3:0',
   releaseNotes: {
     en_US:
-      'Coinjoin: FREE MY COIN on a round that stopped after you signed (its creator called it off, or the time to sign ended without every signature). The card says what happened, how many signatures arrived, and that your coin is safe but held; after you confirm, it stops being held and you can spend it. Nothing is sent, and the round\'s transaction only pays to your own addresses. A pool waiting for people shows its minimum instead of "closes at", and a round in a block says "Waiting for 6 confirmations". Kilowallet 1.7.4 inside (server 0.13.2).',
+      'Four tabs under RECEIVE and SEND, as in Kilowallet 1.7.5: ACTIVITY (your movements), COINS (every coin with its address and confirmations), MINED (mined rewards still maturing: n of M confirmations, the exact share, a bar that always shows what is still to go, and when each can be spent; nearest or farthest first) and ADDRESSES (every address in derivation order, used or not, with its balance, then unused ones to receive on). ACTIVITY, COINS and MINED show their count. The note on maturing mined rewards and the unconfirmed line follow the sats/BTC switch. Kilowallet 1.7.5 inside (server 0.13.3).',
     es_ES:
-      'Coinjoin: LIBERAR MI MONEDA en una ronda que se paró después de firmar (su creador la canceló, o se acabó el tiempo para firmar sin todas las firmas). La tarjeta dice qué pasó, cuántas firmas llegaron y que tu moneda está a salvo pero apartada; tras confirmar deja de estar apartada y puedes gastarla. No se envía nada, y la transacción de la ronda solo paga a tus propias direcciones. Un pool esperando gente muestra su mínimo en vez de "cierra a las", y una ronda ya en un bloque dice "Esperando 6 confirmaciones". Dentro va Kilowallet 1.7.4 (servidor 0.13.2).',
+      'Cuatro pestañas bajo RECIBIR y ENVIAR, como en Kilowallet 1.7.5: ACTIVIDAD (tus movimientos), MONEDAS (cada moneda con su dirección y confirmaciones), MINADO (recompensas de minería que aún maduran: n de M confirmaciones, el porcentaje exacto, una barra que siempre muestra lo que falta y cuándo se podrá gastar cada una; las más cercanas o las más lejanas primero) y DIRECCIONES (todas las direcciones en orden de derivación, usadas o no, con su saldo, y al final direcciones sin usar para recibir). ACTIVIDAD, MONEDAS y MINADO muestran su recuento. La nota de recompensas que maduran y la línea de sin confirmar siguen el botón sats/BTC. Dentro va Kilowallet 1.7.5 (servidor 0.13.3).',
   },
   migrations: {
     up: async ({ effects }) => {},
