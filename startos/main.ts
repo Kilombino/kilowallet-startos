@@ -12,9 +12,11 @@ type NodeManifest = T.SDKManifest & {
 
 type KwEvent = { at: number; title: string; text: string; pool: string }
 
-// Coinjoin and Ark events (Ark titles start with "Ark").
+// Coinjoin, Ark and 🫙 JM fidelity bond events (Ark titles start with "Ark").
 const levelOf = (title: string) =>
-  /refused|cancelled|NOT signed|failed|expire|not running/i.test(title)
+  /refused|cancelled|NOT signed|failed|expire|not running|no longer counts/i.test(
+    title,
+  )
     ? ('warning' as const)
     : /confirmed|received|spendable|renewed|activated/i.test(title)
       ? ('success' as const)
@@ -207,7 +209,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
           return {
             result: 'success',
             message: i18n(
-              'Coinjoin and Ark events show up as StartOS notifications',
+              'Coinjoin, Ark and fidelity bond events show up as StartOS notifications',
             ),
           }
         },

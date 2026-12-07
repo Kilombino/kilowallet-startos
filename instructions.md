@@ -5,19 +5,45 @@ your own node.
 
 ## First steps
 
-1. Install a BLAKE2b node: **Bitcoin Knots (BLAKE2b) Companion** or **Bitcoin** on the BLAKE2b chain.
-   Its wallet feature must be on (the default). If both are installed, the action *Choose BLAKE2b
-   node* picks one.
+1. Install a BLAKE2b node: **Bitcoin Knots (BLAKE2b) Companion** or **Bitcoin** (bitcoind: Bitcoin
+   Knots on the BLAKE2b chain). Its wallet feature must be on (the default). If both are installed,
+   the action *Choose BLAKE2b node* picks one.
+   **A pruned node is fine** — Kilowallet needs no transaction index (txindex). With a small disk,
+   install **Bitcoin** and turn on its pruning (Bitcoin › Actions › Config › Other › *Pruning*, 550
+   MiB or more; keep *Wallet › Enable* on), then choose **Bitcoin (bitcoind)** in *Choose BLAKE2b
+   node*. Only Ark's own chain source needs txindex, and it can use mempool.kilombino.com instead.
 2. Open Kilowallet's web interface. On your phone, use your browser's *Add to home screen* to get it as an app.
-3. Create a new wallet with **NEW (DICE)** (roll a real die 50 times for 12 words, or 99 for 24, and
+3. Start with one wallet: create a new one with **NEW (DICE)** (roll a real die 50 times for 12 words, or 99 for 24, and
    write the words down), restore one from its words, or watch one by its extended public key
-   (xpub / ypub / zpub). Then choose the password that opens it on this server. The page looks and
+   (xpub / ypub / zpub), or import your Jam (JoinMarket) wallet. Then choose the password that opens
+   it on this server. Add the others later from the switch at the top (see *Three wallets*). The page looks and
    works like the Kilowallet Android app; its language is chosen in settings (⚙).
+
+## Three wallets
+
+- As in the app, the switch at the top holds up to three wallets, under the same password:
+  **🔥 HOT** (its words on this server; it signs), **👁 WATCH** (an extended public key; it sends by
+  exporting a PSBT) and **🫙 JM**, your Jam (JoinMarket) wallet, read-only. Tap one not set up yet to
+  add it (adding asks for your password). The one on screen says its name; the others, their emoji.
+- **🫙 JM**: in Jam, *Settings › View in Kilowallet (read-only)*, and paste the line
+  (`kilowallet-jm:v1:…`) or scan its QR code. You see the five jars (Apricot … Elderberry) and their
+  coins, the movements of the jars you open, what it **earned as a maker** (from its own
+  transactions) and your **fidelity bonds**: amount, unlock date, value now and until when it counts.
+  A bond alert arrives 7 days before it unlocks, when it unlocks and when it no longer counts, as a
+  StartOS notification (and through your Telegram bot if you set one). It has no keys: spending
+  stays in Jam. Created a new bond? Export again from Jam and use *IMPORT AGAIN FROM JAM* (⚙).
+- Each wallet has its own watch-only wallet in the node. Forgetting one (⚙ of that wallet) leaves the
+  others, the password and your Roblosats robots as they are.
+- Updating from a version before 0.13.0 keeps your wallet exactly as it was: a hot wallet stays HOT;
+  a watch-only wallet becomes WATCH (the same node wallet and history).
 
 ## How it works
 
 - Your node gets a **watch-only** wallet named `kilowallet-…`: only the public key, no private
-  keys. It tracks your history, the mempool and your balance. A pruned node works too.
+  keys. It tracks your history, the mempool and your balance. A pruned node works too (no txindex
+  needed). On a pruned node, a wallet you restore or watch also gets the coins it received before the
+  node's oldest kept block, found in the node's UTXO set: they count and can be spent, but their
+  movements can't be listed (those blocks are gone).
 - Mined coins still maturing are not in the balance and cannot be sent yet: they show apart under
   it (**Maturing (mined)**), each with the block it unlocks at and an estimated date.
 - A hot wallet's words are encrypted with your password on this server, and the password is asked
@@ -86,9 +112,10 @@ your own node.
 - **🤖 ROBLO**, next to your wallet at the top, opens Roblosats inside Kilowallet, as in the app: robots,
   offers, orders, chat and disputes. It always goes through Tor (StartOS's), with a circuit per
   robot; Roblosats' Clearnet mode is not used here.
-- On-chain bonds and deposits: **Pay with Kilowallet** opens this wallet's sheet with the
-  coordinator's address and amount fixed; you choose the fee and give your password. **Use a
-  Kilowallet address** gives your payout, refund or bond-return address from this wallet.
+- On-chain bonds and deposits: **Pay with Kilowallet** opens a sheet with the coordinator's address
+  and amount fixed, always paid from your **hot** wallet (whichever wallet is on screen); you choose
+  the fee and give your password. **Use a Kilowallet address** gives your payout, refund or
+  bond-return address from the wallet on screen (hot or watch-only; under JM, the hot one).
 - This server has no Lightning node: a Lightning bond or escrow is paid from another wallet (the
   invoice and its QR code are shown), and for a Lightning payout you paste an invoice from another
   wallet.
