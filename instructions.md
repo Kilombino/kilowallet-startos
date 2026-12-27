@@ -26,9 +26,10 @@ your own node.
   exporting a PSBT) and **🫙 JM**, your Jam (JoinMarket) wallet, read-only. Tap one not set up yet to
   add it (adding asks for your password). The one on screen says its name; the others, their emoji.
 - **🫙 JM**: in Jam, *Settings › View in Kilowallet (read-only)*, and paste the line
-  (`kilowallet-jm:v1:…`) or scan its QR code. You see the five jars (Apricot … Elderberry) and their
-  coins, the movements of the jars you open, what it **earned as a maker** (from its own
-  transactions) and your **fidelity bonds**: amount, unlock date, value now and until when it counts.
+  (`kilowallet-jm:v1:…`) or scan its QR code. Pick ALL JARS or one of the five (Apricot … Elderberry)
+  and see its ACTIVITY, COINS, MINED and ADDRESSES, as in the other wallets; below, 5 JARS (each jar's
+  balance), EARNINGS (what it **earned as a maker**, from its own transactions) and BONDS (your
+  **fidelity bonds**: amount, unlock date, value now and until when it counts).
   A bond alert arrives 7 days before it unlocks, when it unlocks and when it no longer counts, as a
   StartOS notification (and through your Telegram bot if you set one). It has no keys: spending
   stays in Jam. Created a new bond? Export again from Jam and use *IMPORT AGAIN FROM JAM* (⚙).
@@ -55,8 +56,10 @@ your own node.
 
 ## Coinjoin
 
-- The **COINJOIN** tab mixes your coins with other people's, in the same pools as the Kilowallet app and
-  Kilojoin (relay.kilombino.com). It is off until you turn it on there.
+- The **COINJOIN** tab is Kilojoin, built in: there is no separate Kilojoin app to install. It mixes your
+  coins with other people's in the same pools as the Kilowallet app, over several relays at once
+  (relay.kilombino.com, the community's Kilojoin Relays and any you add, such as your own Kilojoin
+  Relay). It is off until you turn it on there.
 - Only a hot wallet can join. A pool is native SegWit (bc1q) or Taproot (bc1p), and takes coins of its
   type only: the wallet has both accounts (the Taproot one is set up at the first unlock after 0.3.0).
   You can bring several coins if the pool allows it, and make the perfect (exact) coin first: once it
@@ -76,6 +79,12 @@ your own node.
   held until the round's transaction confirms 6 blocks deep or one of its coins is spent elsewhere 6
   blocks deep. Only wallets that know
   Kilojoin v6 (Kilowallet 1.5.0, Kilojoin 0.10.0 or newer) see these pools.
+- **RELEASE MY COIN.** If a round you signed got stuck (its time to sign ended without every
+  signature), an hour later its card offers RELEASE MY COIN: SEND opens with that round's coins
+  ticked, all of them going to a new address of your own of the pool's type, with the fee you pick
+  (it can be sped up later). That spend means the round can never go out; the card shows
+  "releasing N/6" and the round ends at 6 confirmations. Nobody else's coins are touched. In SEND's
+  coin control, held coins are listed apart with a warning.
 
 ## Ark
 
