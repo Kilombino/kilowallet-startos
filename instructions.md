@@ -82,9 +82,12 @@ your own node.
 - **RELEASE MY COIN.** If a round you signed got stuck (its time to sign ended without every
   signature), an hour later its card offers RELEASE MY COIN: SEND opens with that round's coins
   ticked, all of them going to a new address of your own of the pool's type, with the fee you pick
-  (it can be sped up later). That spend means the round can never go out; the card shows
-  "releasing N/6" and the round ends at 6 confirmations. Nobody else's coins are touched. In SEND's
-  coin control, held coins are listed apart with a warning.
+  (it can be sped up later). That spend means the round can never go out. Nobody else's coins are
+  touched.
+- **A coin stuck in a pool.** COINS and SEND's coin control show such a coin with "Coin stuck in a
+  pool — spend it to unlock it" ("available after HH:MM" during that hour). SPEND IT asks once and
+  opens SEND with that coin ticked, for any payment. As soon as a spend of the coin is seen (the
+  mempool is enough) the round leaves the COINJOIN tab; if that spend vanishes, it shows again.
 
 ## Ark
 
