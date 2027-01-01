@@ -1,12 +1,12 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.16.4:0',
+  version: '0.16.5:0',
   releaseNotes: {
     en_US:
-      'Kilowallet 1.8.9 inside (server 0.16.4): movements show where they went or came from; pools show done from the first confirmation and always show the minimum of people; ROBLO with the Roblosats client v0.9.21: a visible Collaborative cancel button, Keep trading / Accept cancellation in the alert with warnings by role, nothing offered once the payment is confirmed as sent, Options on the chat’s “…” button, one Nostr subscription per relay for every robot, the API chat decrypts each message once.',
+      'Kilowallet 1.8.10 inside (server 0.16.5): movement chips say the destination and the way together (LIGHTNING + JB, JAM + JB, SELF + CJ…); the Lightning FUND and PAY lists use the wallet’s movement cards; opening or resizing a channel asks first (peer, amount, coins, fee, total); the funding transaction dialog’s buttons fit; ROBLO with the Roblosats client v0.9.22 (coins as icons, a 丰 sat range order shows the amount being taken), and deleting the Garage Key no longer breaks the ROBLO page: its WebSocket calls now follow the client’s protocol (one socket per connection).',
     es_ES:
-      'Dentro va Kilowallet 1.8.9 (servidor 0.16.4): los movimientos dicen de dónde vienen o adónde van; los pools salen hechos desde la primera confirmación y siempre muestran el mínimo de personas; ROBLO con el cliente de Roblosats v0.9.21: botón visible de Cancelación colaborativa, Seguir con el intercambio / Aceptar la cancelación en el aviso con advertencias según el papel, nada se ofrece una vez confirmado el pago como enviado, Opciones en el botón “…” del chat, una sola suscripción de Nostr por relay para todos los robots, el chat en modo API descifra cada mensaje una vez.',
+      'Dentro va Kilowallet 1.8.10 (servidor 0.16.5): los chips de los movimientos dicen a la vez adónde y cómo (LIGHTNING + JB, JAM + JB, PROPIO + CJ…); las listas FUND y PAY de Lightning usan las tarjetas de movimientos del monedero; abrir o redimensionar un canal pide confirmación (nodo, cantidad, monedas, comisión, total); los botones del diálogo de la transacción de apertura caben; ROBLO con el cliente de Roblosats v0.9.22 (monedas como iconos, una orden 丰 sat con rango muestra la cantidad que tomas) y borrar la Garage Key ya no rompe la página de ROBLO: sus WebSockets siguen el protocolo del cliente (uno por conexión).',
   },
   migrations: {
     up: async ({ effects }) => {},
